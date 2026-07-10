@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shinokute Asset Vault</title>
+  <meta name="description" content="PNG-only visual catalog for game-ready Shinokute 3D assets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="./" aria-label="Shinokute Asset Vault">
+        <span>SHINOKUTE</span> STUDIO <b>ASSET</b>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="https://play.shinokute.com" rel="noopener noreferrer">Play Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="assetVaultApp" data-manifest="assets-manifest.json">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">3D Asset Inventory</p>
+        <h1>SHINOKUTE ASSET VAULT</h1>
+        <p class="hero-copy">PNG-only public catalog for browsing SSOT-approved, game-ready 3D assets without exposing model files.</p>
+        <div class="stats" id="stats" aria-label="Catalog totals"></div>
+      </div>
+    </section>
+
+    <section class="toolbar-band">
+      <div class="container toolbar">
+        <label class="search-box">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Search ID, model, pack, source..." autocomplete="off">
+        </label>
+        <label>
+          <span>Source</span>
+          <select id="sourceFilter">
+            <option value="all">All sources</option>
+          </select>
+        </label>
+        <label>
+          <span>Status</span>
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+          </select>
+        </label>
+        <label>
+          <span>Format</span>
+          <select id="formatFilter">
+            <option value="all">All formats</option>
+          </select>
+        </label>
+        <label>
+          <span>Category</span>
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="container content-shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Categories</p>
+          <h2 id="viewTitle">Assets by Category</h2>
+        </div>
+        <button id="backButton" class="ghost-button" type="button" hidden>Back to Collections</button>
+      </div>
+
+      <div id="collectionGrid" class="catalog-grid" aria-live="polite" hidden></div>
+      <div id="assetGrid" class="category-list" aria-live="polite"></div>
+      <p id="emptyState" class="empty-state" hidden>No matching assets.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Shinokute Studio. SSOT-approved PNG previews only. Model files stay private in the local asset workspace.</p>
+    </div>
+  </footer>
+
+  <dialog id="assetDialog">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Close">&times;</button>
+    <img id="dialogImage" alt="">
+    <div class="dialog-body">
+      <p class="eyebrow" id="dialogSource"></p>
+      <h2 id="dialogTitle"></h2>
+      <dl id="dialogMeta"></dl>
+    </div>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

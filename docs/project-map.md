@@ -19,6 +19,8 @@ Doc nay chong nham lan giua cac repo game tren may.
 - Neu lam game casual Godot: o repo nay, `C:\Users\Admin\Desktop\Godot Casual Games`.
 - Neu lam BloxChain: vao `C:\Users\Admin\Desktop\Game`.
 - Neu lam web asset catalog `asset-shinokute`: code/config canonical nam o `Sites/asset-shinokute`.
+- Web ops runbook: `docs/web-asset-ops-runbook.md`.
+- Web runtime SSOT: `Sites/asset-shinokute/web-runtime-ssot.json`.
 - Khong tron data Mindustry/global voi asset/game casual trong repo nay.
 
 ## Current Casual Games

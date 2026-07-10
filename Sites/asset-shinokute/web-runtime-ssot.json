@@ -1,0 +1,67 @@
+{
+  "ssotId": "shinokute_asset_vault_web_runtime",
+  "schemaVersion": 1,
+  "updatedAt": "2026-07-10",
+  "owner": "Shinokute Studio",
+  "canonicalRepo": "C:\\Users\\Admin\\Desktop\\Godot Casual Games",
+  "siteRoot": "Sites/asset-shinokute",
+  "publicRoot": "Sites/asset-shinokute/public",
+  "manifestPath": "Sites/asset-shinokute/public/assets-manifest.json",
+  "catalogPolicySsot": "Sites/asset-shinokute/asset-vault-ssot.json",
+  "firebase": {
+    "projectId": "shinokute-studio",
+    "siteId": "asset-shinokute",
+    "defaultUrl": "https://asset-shinokute.web.app/",
+    "customDomain": "https://asset.shinokute.com/",
+    "deployCommand": "firebase deploy --only hosting:asset-shinokute --project shinokute-studio"
+  },
+  "cloudflare": {
+    "accountId": "842caa227e68a58c2c5ec2532d8022d0",
+    "zoneId": "727ff9752ff10eceda8fb7a12a305e54",
+    "zoneName": "shinokute.com",
+    "nameservers": [
+      "memphis.ns.cloudflare.com",
+      "nora.ns.cloudflare.com"
+    ],
+    "dnsRecords": [
+      {
+        "type": "CNAME",
+        "name": "asset",
+        "fqdn": "asset.shinokute.com",
+        "content": "asset-shinokute.web.app",
+        "ttl": "auto",
+        "proxied": false,
+        "purpose": "Firebase Hosting custom domain target"
+      },
+      {
+        "type": "TXT",
+        "name": "_acme-challenge.asset",
+        "fqdn": "_acme-challenge.asset.shinokute.com",
+        "content": "leq7k2UfIdHIGYstk5_OM9wCGTE4Xsoe_7k0Jca5c-o",
+        "ttl": "auto",
+        "purpose": "Firebase Hosting ACME certificate challenge"
+      }
+    ]
+  },
+  "godaddy": {
+    "role": "registrar-only",
+    "dnsAuthority": "cloudflare"
+  },
+  "r2": {
+    "status": "not_configured_in_repo",
+    "canonicalBucketName": null,
+    "publicBaseUrl": null,
+    "uploadPrefix": "asset-vault/",
+    "requiredBeforeUse": [
+      "Set canonicalBucketName after Cloudflare R2 bucket is chosen.",
+      "Set publicBaseUrl only after custom domain or public bucket URL is confirmed.",
+      "Keep credentials out of repo; use wrangler login or local environment secrets."
+    ]
+  },
+  "rules": [
+    "Use this file for web runtime identity and provider records.",
+    "Use asset-vault-ssot.json for catalog publish decisions.",
+    "Do not hardcode provider IDs, domains, bucket names, or manifest paths in app code when a SSOT field exists.",
+    "Do not publish source model files through Firebase Hosting."
+  ]
+}
