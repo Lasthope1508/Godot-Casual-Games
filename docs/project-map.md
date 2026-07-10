@@ -24,6 +24,7 @@ Doc nay chong nham lan giua cac repo game tren may.
 - Web ops runbook: `docs/web-asset-ops-runbook.md`.
 - Web runtime SSOT: `Sites/asset-shinokute/web-runtime-ssot.json`.
 - Web domain registry: `docs/shinokute-web-domains-ssot.json`.
+- Web style guide: `Doc/shinokute-web-style-guide.md`.
 - Khong tron data Mindustry/global voi asset/game casual trong repo nay.
 
 ## Current Casual Games
