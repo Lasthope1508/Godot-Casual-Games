@@ -5,6 +5,7 @@ Date: 2026-07-10
 This document owns day-to-day web operations for `asset-shinokute`.
 Canonical runtime data lives in `Sites/asset-shinokute/web-runtime-ssot.json`.
 Catalog publish policy lives in `Sites/asset-shinokute/asset-vault-ssot.json`.
+All Shinokute subdomains are registered in `docs/shinokute-web-domains-ssot.json`.
 
 ## Ownership
 
@@ -14,6 +15,7 @@ Catalog publish policy lives in `Sites/asset-shinokute/asset-vault-ssot.json`.
 | Casual Godot games | `C:\Users\Admin\Desktop\Godot Casual Games` |
 | BloxChain | `C:\Users\Admin\Desktop\Game` |
 | Asset Vault web | `C:\Users\Admin\Desktop\Godot Casual Games\Sites\asset-shinokute` |
+| Last Hope future web | `C:\Users\Admin\Desktop\Godot Casual Games\Sites\lasthope-shinokute` |
 
 ## Firebase Hosting
 
