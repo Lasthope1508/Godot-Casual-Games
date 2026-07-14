@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ShinokuteProgressionCatalog" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://addons/shinokute_game_core/core/progression_catalog.gd" id="1_catalog"]
+[ext_resource type="Resource" path="res://Resources/Data/Progression/level_01.tres" id="2_l1"]
+[ext_resource type="Resource" path="res://Resources/Data/Progression/level_02.tres" id="3_l2"]
+[ext_resource type="Resource" path="res://Resources/Data/Progression/level_03.tres" id="4_l3"]
+[ext_resource type="Resource" path="res://Resources/Data/Progression/level_04.tres" id="5_l4"]
+[ext_resource type="Resource" path="res://Resources/Data/Progression/level_05.tres" id="6_l5"]
+
+[resource]
+script = ExtResource("1_catalog")
+game_family = "last_hope_first_peace"
+completion_policy = "next_hold"
+required_difficulty_keys = ["enemy_count", "wave_count", "normal_enemy_hp", "player_speed", "input_deadzone", "input_analog_curve", "player_acceleration", "player_deceleration", "player_turn_acceleration", "normal_enemy_speed", "enemy_acceleration", "enemy_deceleration", "enemy_turn_acceleration", "enemy_arrive_radius", "enemy_separation_radius", "enemy_separation_weight", "boss_enemy_speed", "bullet_speed", "bullet_damage", "bullet_range", "projectile_spawn_offset", "hit_radius", "fire_cooldown_ms", "player_max_hp", "enemy_contact_damage", "contact_radius", "contact_cooldown_ms", "enemy_spawn_safe_radius", "enemy_spawn_radius_min", "enemy_spawn_radius_scale", "boss_hp"]
+difficulty_sort_directions = {"enemy_count": "ASCENDING", "wave_count": "ASCENDING", "normal_enemy_hp": "ASCENDING", "player_speed": "ASCENDING", "input_deadzone": "NONE", "input_analog_curve": "NONE", "player_acceleration": "ASCENDING", "player_deceleration": "ASCENDING", "player_turn_acceleration": "ASCENDING", "normal_enemy_speed": "ASCENDING", "enemy_acceleration": "ASCENDING", "enemy_deceleration": "ASCENDING", "enemy_turn_acceleration": "ASCENDING", "enemy_arrive_radius": "NONE", "enemy_separation_radius": "ASCENDING", "enemy_separation_weight": "NONE", "boss_enemy_speed": "ASCENDING", "bullet_speed": "ASCENDING", "bullet_damage": "ASCENDING", "bullet_range": "ASCENDING", "projectile_spawn_offset": "ASCENDING", "hit_radius": "ASCENDING", "fire_cooldown_ms": "DESCENDING", "player_max_hp": "ASCENDING", "enemy_contact_damage": "ASCENDING", "contact_radius": "ASCENDING", "contact_cooldown_ms": "DESCENDING", "enemy_spawn_safe_radius": "ASCENDING", "enemy_spawn_radius_min": "ASCENDING", "enemy_spawn_radius_scale": "ASCENDING", "boss_hp": "ASCENDING"}
+required_layout_keys = ["arena_width", "arena_height", "arena_edge_margin", "spawn_points"]
+layout_sort_directions = {"arena_width": "ASCENDING", "arena_height": "ASCENDING", "arena_edge_margin": "ASCENDING", "spawn_points": "ASCENDING"}
+level_catalog = [ExtResource("2_l1"), ExtResource("3_l2"), ExtResource("4_l3"), ExtResource("5_l4"), ExtResource("6_l5")]

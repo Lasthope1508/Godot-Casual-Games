@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="GameCoreConfig" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://addons/shinokute_game_core/core/game_core_config.gd" id="1_core_config"]
+[ext_resource type="Resource" path="res://Resources/Data/last_hope_theme_config.tres" id="2_theme"]
+[ext_resource type="Resource" path="res://Resources/Data/Progression/last_hope_progression.tres" id="3_progression"]
+
+[resource]
+script = ExtResource("1_core_config")
+game_id = "last_hope_first_peace"
+display_name = "Last Hope First Peace"
+firebase_project_id = "foodapp-7ff6b"
+firestore_api_key = "local-test-key"
+geolocation_url = "https://foodapp-7ff6b.web.app/api/location"
+leaderboard_collections = {"campaign": "last_hope_campaign", "boss": "last_hope_boss"}
+score_labels = {"campaign": "score", "boss": "score"}
+score_sort_directions = {"campaign": "DESCENDING", "boss": "DESCENDING"}
+theme_config = ExtResource("2_theme")
+scene_routes = {"menu": "res://Scenes/Main/LastHopeTitle.tscn", "game": "res://Scenes/Gameplay/LastHopeLevel01.tscn", "result": "res://Scenes/Overlays/ResultOverlay.tscn"}
+overlay_scenes = {"pause": "res://Scenes/Overlays/PauseOverlay.tscn", "settings": "res://Scenes/Overlays/SettingsOverlay.tscn", "leaderboard": "res://Scenes/Overlays/LeaderboardOverlay.tscn", "result": "res://Scenes/Overlays/ResultOverlay.tscn", "upgrade": "res://Scenes/Overlays/UpgradeOverlay.tscn", "username": "res://Scenes/Overlays/UsernameOverlay.tscn"}
+ad_placements = {"interstitial": {"cooldown_seconds": 60}, "revive_reward": {"cooldown_seconds": 180}}
+analytics_config = {"enabled": true}
+remote_defaults = {"ads_enabled": true, "enemy_speed_multiplier": 1.0, "boss_hp_multiplier": 1.0, "wave_spawn_delay": 1.2}
+input_bindings = {"lhfp_fire": [{"type": "mouse_button", "button_index": 1}], "lhfp_dash": [{"type": "key", "keycode": 32}], "lhfp_pause": [{"type": "key", "keycode": 4194305}]}
+preload_scene_paths = ["res://Scenes/Main/LastHopeTitle.tscn", "res://Scenes/Gameplay/LastHopeLevel01.tscn", "res://Scenes/Overlays/PauseOverlay.tscn"]
+resource_registry = {"data.character_upgrade_table": {"path": "res://Resources/Data/Progression/last_hope_character_upgrade_table.tres", "required": true, "type": "Resource"}, "actor.boss.placeholder": {"fallback_key": "skin.boss_drone", "required": true}, "actor.enemy.placeholder": {"fallback_key": "skin.enemy_drone", "required": true}, "actor.player.placeholder": {"fallback_key": "skin.player_ship", "required": true}, "overlay.leaderboard": {"path": "res://Scenes/Overlays/LeaderboardOverlay.tscn", "required": true, "type": "PackedScene"}, "overlay.pause": {"path": "res://Scenes/Overlays/PauseOverlay.tscn", "required": true, "type": "PackedScene"}, "overlay.result": {"path": "res://Scenes/Overlays/ResultOverlay.tscn", "required": true, "type": "PackedScene"}, "overlay.settings": {"path": "res://Scenes/Overlays/SettingsOverlay.tscn", "required": true, "type": "PackedScene"}, "overlay.upgrade": {"path": "res://Scenes/Overlays/UpgradeOverlay.tscn", "required": true, "type": "PackedScene"}, "overlay.username": {"path": "res://Scenes/Overlays/UsernameOverlay.tscn", "required": true, "type": "PackedScene"}, "projectile.bullet.placeholder": {"fallback_key": "skin.bullet_projectile", "required": true}, "scene.gameplay.level_01": {"path": "res://Scenes/Gameplay/LastHopeLevel01.tscn", "required": true, "type": "PackedScene"}, "scene.title": {"path": "res://Scenes/Main/LastHopeTitle.tscn", "required": true, "type": "PackedScene"}, "skin.boss_drone": {"path": "res://Assets/RuinedSignal/Actors/boss_drone.png", "required": true, "type": "Resource"}, "skin.bullet_projectile": {"path": "res://Assets/RuinedSignal/VFX/bullet.png", "required": true, "type": "Resource"}, "skin.button_shell": {"path": "res://Assets/RuinedSignal/UI/button_shell.png", "required": true, "type": "Resource"}, "skin.enemy_drone": {"path": "res://Assets/RuinedSignal/Actors/enemy_drone.png", "required": true, "type": "Resource"}, "skin.gameplay_background": {"path": "res://Assets/RuinedSignal/UI/gameplay_background.png", "required": true, "type": "Resource"}, "skin.hud_score_frame": {"path": "res://Assets/RuinedSignal/UI/hud_score_frame.png", "required": true, "type": "Resource"}, "skin.input_shell": {"path": "res://Assets/RuinedSignal/UI/input_shell.png", "required": true, "type": "Resource"}, "skin.leaderboard_row": {"path": "res://Assets/RuinedSignal/UI/leaderboard_row.png", "required": true, "type": "Resource"}, "skin.logo_mark": {"path": "res://Assets/RuinedSignal/UI/logo_mark.png", "required": true, "type": "Resource"}, "skin.panel_shell": {"path": "res://Assets/RuinedSignal/UI/panel_shell.png", "required": true, "type": "Resource"}, "skin.player_ship": {"path": "res://Assets/RuinedSignal/Actors/player_ship.png", "required": true, "type": "Resource"}, "skin.settings_row": {"path": "res://Assets/RuinedSignal/UI/settings_row.png", "required": true, "type": "Resource"}, "skin.title_background": {"path": "res://Assets/RuinedSignal/UI/title_background.png", "required": true, "type": "Resource"}, "ui.button": {"fallback_key": "skin.button_shell", "required": true}, "ui.hud_score_owner": {"fallback_key": "skin.hud_score_frame", "required": true}, "ui.logo": {"fallback_key": "skin.logo_mark", "required": true}}
+settings_defaults = {"sfx_enabled": true, "bgm_enabled": true, "shift_lock_enabled": false}
+translations = {"en": {"play": "Play", "start_campaign": "Start Campaign", "leaderboard": "Leaderboard", "settings": "Settings"}, "vi": {"play": "Choi", "start_campaign": "Bat dau chien dich", "leaderboard": "Bang xep hang", "settings": "Cai dat"}}
+progression_catalog = ExtResource("3_progression")
+default_locale = "en"
+fallback_locale = "en"
+ads_enabled = true

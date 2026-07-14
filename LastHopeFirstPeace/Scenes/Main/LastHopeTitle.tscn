@@ -1,0 +1,74 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/LastHopeTitle.gd" id="1_title"]
+
+[node name="LastHopeTitle" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0431373, 0.0705882, 0.0627451, 1)
+script = ExtResource("1_title")
+start_route_key = "game"
+
+[node name="TitleBackground" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Stack" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+alignment = 1
+
+[node name="LogoMark" type="TextureRect" parent="Center/Stack"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Center/Stack"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "LAST HOPE FIRST PEACE"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Stack"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Five sectors. One ceasefire."
+horizontal_alignment = 1
+
+[node name="StartButtonOwner" type="Control" parent="Center/Stack"]
+custom_minimum_size = Vector2(440, 88)
+layout_mode = 2
+
+[node name="ButtonFrame" type="TextureRect" parent="Center/Stack/StartButtonOwner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Start" type="Button" parent="Center/Stack/StartButtonOwner"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "START CAMPAIGN"

@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://Scripts/LastHopeLevel.gd" id="1_level"]
+[ext_resource type="Script" path="res://Scripts/LastHopeCombatCatalog.gd" id="2_catalog"]
+[ext_resource type="Script" path="res://Scripts/LastHopeTargeting.gd" id="3_targeting"]
+[ext_resource type="Script" path="res://Scripts/LastHopeProjectileRuntime.gd" id="4_projectile"]
+[ext_resource type="Script" path="res://Scripts/LastHopeFireController.gd" id="5_fire"]
+[ext_resource type="Script" path="res://Scripts/LastHopeThreatDirector.gd" id="6_threat"]
+[ext_resource type="Script" path="res://addons/shinokute_game_core/runtime/weighted_picker.gd" id="7_weighted"]
+[ext_resource type="Script" path="res://Scripts/LastHopeUpgradeCatalog.gd" id="8_upgrade"]
+
+[node name="LastHopeLevel01" type="Node2D"]
+script = ExtResource("1_level")
+level_id = "level_01"
+combat_catalog_script = ExtResource("2_catalog")
+targeting_script = ExtResource("3_targeting")
+projectile_runtime_script = ExtResource("4_projectile")
+fire_controller_script = ExtResource("5_fire")
+threat_director_script = ExtResource("6_threat")
+upgrade_catalog_script = ExtResource("8_upgrade")
+weighted_picker_script = ExtResource("7_weighted")
+
+[node name="Backdrop" type="Node2D" parent="."]
+z_index = -100
+
+[node name="GameplayBackground" type="Sprite2D" parent="Backdrop"]
+centered = false
+
+[node name="Player" type="Node2D" parent="."]
+position = Vector2(240, 135)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Bullets" type="Node2D" parent="."]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HudFrame" type="TextureRect" parent="HUD"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 372.0
+offset_bottom = 92.0
+mouse_filter = 2
+
+[node name="Status" type="Label" parent="HUD"]
+offset_left = 34.0
+offset_top = 36.0
+offset_right = 340.0
+offset_bottom = 62.0
+text = "Sector 01 - Broken Gate"

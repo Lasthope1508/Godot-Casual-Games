@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="LastHopeCharacterUpgradeTable" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/LastHopeCharacterUpgradeTable.gd" id="1_table"]
+
+[resource]
+script = ExtResource("1_table")
+character_updates = [{"id": "signal_focus", "effect": "bullet_cooldown", "target_key": "fire_cooldown", "operation": "multiply", "value": 0.88, "max_quantity": 3, "label": "Signal Focus", "description": "Fire faster.", "tags": ["player", "weapon"]}, {"id": "runner_boots", "effect": "player_speed", "target_key": "player_speed", "operation": "add", "value": 12.0, "max_quantity": 2, "label": "Runner Boots", "description": "Move faster.", "tags": ["player", "movement"]}, {"id": "pierce_tuning", "effect": "projectile_pierce", "target_key": "default_projectile_id", "operation": "set", "value": "pierce_bolt", "max_quantity": 2, "label": "Pierce Tuning", "description": "Use piercing bolts.", "tags": ["player", "weapon"]}]
