@@ -610,6 +610,8 @@ func _spawn_enemy(is_boss: bool, spawn_position: Vector2, archetype: Dictionary 
 	enemy.set_meta("enemy_type", "boss" if is_boss else String(archetype.get("id", "drone")))
 	enemy.set_meta("role", "boss" if is_boss else String(archetype.get("role", "chaser")))
 	enemy.set_meta("behavior_tags", [] if is_boss else Array(archetype.get("behavior_tags", [])))
+	enemy.set_meta("attack_profile", {} if is_boss else Dictionary(archetype.get("attack_profile", {})).duplicate(true))
+	enemy.set_meta("attack_cooldown", 0.0)
 	var hp_multiplier := float(archetype.get("hp_multiplier", 1.0))
 	var speed_multiplier := float(archetype.get("speed_multiplier", 1.0))
 	var hp_value: int = int(ceil(float(int(runtime_ssot.get("boss_hp", boss_hp))) * boss_hp_multiplier)) if is_boss else int(ceil(float(int(runtime_ssot.get("normal_enemy_hp", normal_enemy_hp))) * hp_multiplier))
@@ -701,14 +703,25 @@ func _update_bullets(delta: float) -> void:
 		var step := velocity * delta
 		(bullet as Node2D).position += step
 		bullet.set_meta("distance", float(bullet.get_meta("distance", 0.0)) + step.length())
-		var hit_enemy := _find_hit_enemy(bullet as Node2D)
-		if hit_enemy != null:
-			apply_bullet_hit(hit_enemy, int(bullet.get_meta("damage", 1)))
-			if _projectile_should_return_after_hit(bullet, hit_enemy) and core != null and core.spawn_pool != null:
-				core.spawn_pool.return_instance(bullet)
-		elif float(bullet.get_meta("distance", 0.0)) >= float(bullet.get_meta("range", 1200.0)):
+		if String(bullet.get_meta("source", "player")) == "enemy":
+			if _enemy_projectile_hits_player(bullet as Node2D):
+				apply_player_damage(int(bullet.get_meta("damage", 1)), false, int(bullet.get_meta("enemy_id", 0)))
+				if core != null and core.spawn_pool != null:
+					core.spawn_pool.return_instance(bullet)
+		else:
+			var hit_enemy := _find_hit_enemy(bullet as Node2D)
+			if hit_enemy != null:
+				apply_bullet_hit(hit_enemy, int(bullet.get_meta("damage", 1)))
+				if _projectile_should_return_after_hit(bullet, hit_enemy) and core != null and core.spawn_pool != null:
+					core.spawn_pool.return_instance(bullet)
+		if is_instance_valid(bullet) and float(bullet.get_meta("distance", 0.0)) >= float(bullet.get_meta("range", 1200.0)):
 			if core != null and core.spawn_pool != null:
 				core.spawn_pool.return_instance(bullet)
+
+func _enemy_projectile_hits_player(projectile: Node2D) -> bool:
+	if projectile == null or player == null:
+		return false
+	return projectile.global_position.distance_to(player.global_position) <= contact_radius
 
 func _update_enemies(delta: float) -> void:
 	if enemy_container == null or player == null:
@@ -728,6 +741,7 @@ func _update_enemies(delta: float) -> void:
 		enemy.set_meta("velocity", velocity)
 		enemy_node.global_position += velocity * delta
 		enemy_node.global_position = _clamp_to_play_rect(enemy_node.global_position)
+		_update_enemy_attack(enemy_node, delta)
 		_apply_contact_damage(enemy_node)
 
 func _enemy_motion_profile(speed: float, acceleration: float) -> Dictionary:
@@ -742,6 +756,10 @@ func _enemy_steering_direction(enemy_node: Node2D) -> Vector2:
 	if enemy_node == null or player == null:
 		return Vector2.ZERO
 	_configure_motion_runtime()
+	var role: String = String(enemy_node.get_meta("role", ""))
+	var attack_profile: Dictionary = Dictionary(enemy_node.get_meta("attack_profile", {}))
+	if role == "shooter" and not attack_profile.is_empty():
+		return _enemy_shooter_steering_direction(enemy_node, attack_profile)
 	var desired := Vector2.ZERO
 	if steering != null and steering.has_method("arrive"):
 		desired = steering.arrive(enemy_node.global_position, player.global_position, enemy_arrive_radius)
@@ -752,6 +770,90 @@ func _enemy_steering_direction(enemy_node: Node2D) -> Vector2:
 	if desired.length() > 1.0:
 		return desired.normalized()
 	return desired
+
+func _enemy_shooter_steering_direction(enemy_node: Node2D, attack_profile: Dictionary) -> Vector2:
+	var to_player: Vector2 = player.global_position - enemy_node.global_position
+	var distance: float = to_player.length()
+	if distance <= 0.0001:
+		return Vector2.ZERO
+	var preferred_distance: float = float(attack_profile.get("preferred_distance", 0.0))
+	if preferred_distance <= 0.0:
+		return _enemy_seek_with_separation(enemy_node)
+	if distance < preferred_distance:
+		var away: Vector2 = -to_player.normalized()
+		if steering != null and steering.has_method("separation"):
+			away += steering.separation(enemy_node.global_position, _enemy_neighbor_positions(enemy_node), enemy_separation_radius) * enemy_separation_weight
+		return away.normalized() if away.length() > 1.0 else away
+	if distance > preferred_distance:
+		return _enemy_seek_with_separation(enemy_node)
+	if steering != null and steering.has_method("separation"):
+		return steering.separation(enemy_node.global_position, _enemy_neighbor_positions(enemy_node), enemy_separation_radius) * enemy_separation_weight
+	return Vector2.ZERO
+
+func _enemy_seek_with_separation(enemy_node: Node2D) -> Vector2:
+	var desired := Vector2.ZERO
+	if steering != null and steering.has_method("seek"):
+		desired = steering.seek(enemy_node.global_position, player.global_position)
+	else:
+		desired = (player.global_position - enemy_node.global_position).normalized()
+	if steering != null and steering.has_method("separation"):
+		desired += steering.separation(enemy_node.global_position, _enemy_neighbor_positions(enemy_node), enemy_separation_radius) * enemy_separation_weight
+	return desired.normalized() if desired.length() > 1.0 else desired
+
+func _update_enemy_attack(enemy_node: Node2D, delta: float) -> void:
+	if enemy_node == null or player == null:
+		return
+	var attack_profile: Dictionary = Dictionary(enemy_node.get_meta("attack_profile", {}))
+	if attack_profile.is_empty():
+		return
+	var cooldown: float = max(0.0, float(enemy_node.get_meta("attack_cooldown", 0.0)) - delta)
+	enemy_node.set_meta("attack_cooldown", cooldown)
+	if cooldown > 0.0:
+		return
+	var fire_radius: float = float(attack_profile.get("fire_radius", 0.0))
+	if fire_radius <= 0.0 or enemy_node.global_position.distance_to(player.global_position) > fire_radius:
+		return
+	if _fire_enemy_projectile(enemy_node, attack_profile) != null:
+		enemy_node.set_meta("attack_cooldown", float(max(0, int(attack_profile.get("cooldown_ms", 0)))) / 1000.0)
+
+func _fire_enemy_projectile(enemy_node: Node2D, attack_profile: Dictionary) -> Node:
+	var core: Node = _core()
+	if core == null or core.spawn_pool == null or player == null:
+		return null
+	var direction: Vector2 = (player.global_position - enemy_node.global_position).normalized()
+	if direction == Vector2.ZERO:
+		return null
+	var projectile_id: String = String(attack_profile.get("projectile_id", ""))
+	var projectile_speed: float = float(attack_profile.get("projectile_speed", 0.0))
+	var projectile_damage: int = int(attack_profile.get("damage", 0))
+	var projectile_range: float = float(attack_profile.get("range", 0.0))
+	if projectile_id.is_empty() or projectile_speed <= 0.0 or projectile_damage <= 0 or projectile_range <= 0.0:
+		return null
+	var texture_key: String = String(attack_profile.get("texture_key", "bullet_projectile"))
+	var visual_metric_key: String = String(attack_profile.get("visual_metric_key", "bullet_projectile_visual_size"))
+	var bullet: Node = core.spawn_pool.spawn(func(instance: Node) -> void:
+		instance.name = "EnemyProjectile"
+		instance.set_meta("source", "enemy")
+		instance.set_meta("enemy_id", int(enemy_node.get_meta("enemy_id", 0)))
+		instance.set_meta("direction", direction)
+		instance.set_meta("velocity", direction * projectile_speed)
+		instance.set_meta("damage", projectile_damage)
+		instance.set_meta("range", projectile_range)
+		instance.set_meta("distance", 0.0)
+		instance.set_meta("projectile_type", projectile_id)
+		instance.set_meta("texture_key", texture_key)
+		instance.set_meta("behavior_tags", Array(attack_profile.get("behavior_tags", [])))
+		if instance is Node2D:
+			if instance is Sprite2D:
+				(instance as Sprite2D).texture = _skin_texture(texture_key)
+				_apply_sprite_visual_size(instance as Sprite2D, visual_metric_key)
+			(instance as Node2D).global_position = enemy_node.global_position
+			(instance as Node2D).rotation = direction.angle()
+	)
+	if bullet != null:
+		_publish("enemy_projectile_fired", {"enemy_id": int(enemy_node.get_meta("enemy_id", 0)), "projectile_type": projectile_id, "wave": current_wave})
+		_track("enemy_projectile_fired", {"projectile_type": projectile_id, "wave": current_wave})
+	return bullet
 
 func _enemy_neighbor_positions(enemy_node: Node2D) -> Array:
 	var positions: Array = []

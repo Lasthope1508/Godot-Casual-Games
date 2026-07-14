@@ -61,6 +61,23 @@ func _normalize_enemy_archetype(raw: Dictionary) -> Dictionary:
 		"score": int(raw.get("score", 10)),
 		"weight": float(raw.get("weight", 1.0)),
 		"first_wave": int(raw.get("first_wave", 1)),
+		"behavior_tags": Array(raw.get("behavior_tags", [])),
+		"attack_profile": _normalize_attack_profile(Dictionary(raw.get("attack_profile", {})))
+	}
+
+func _normalize_attack_profile(raw: Dictionary) -> Dictionary:
+	if raw.is_empty():
+		return {}
+	return {
+		"projectile_id": String(raw.get("projectile_id", "")),
+		"projectile_speed": float(raw.get("projectile_speed", 0.0)),
+		"damage": int(raw.get("damage", 0)),
+		"range": float(raw.get("range", 0.0)),
+		"cooldown_ms": int(raw.get("cooldown_ms", 0)),
+		"fire_radius": float(raw.get("fire_radius", 0.0)),
+		"preferred_distance": float(raw.get("preferred_distance", 0.0)),
+		"texture_key": String(raw.get("texture_key", "")),
+		"visual_metric_key": String(raw.get("visual_metric_key", "")),
 		"behavior_tags": Array(raw.get("behavior_tags", []))
 	}
 

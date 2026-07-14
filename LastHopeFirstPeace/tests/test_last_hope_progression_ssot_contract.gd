@@ -101,6 +101,14 @@ func _run() -> void:
 	_assert_eq(_to_int(boss_ssot.get("arena_edge_margin")), 72, "boss level arena edge margin from ssot")
 	_assert_eq(int(boss_ssot.get("boss_wave_index")), 5, "boss wave index from ssot wave count")
 	_assert_true(bool(boss_ssot.get("boss_enabled")), "boss level enables boss")
+	var boss_archetypes: Array = Array(boss_ssot.get("enemy_archetypes", []))
+	var found_sentinel := false
+	for item in boss_archetypes:
+		if item is Dictionary and String(Dictionary(item).get("id", "")) == "sentinel":
+			found_sentinel = true
+			_assert_eq(String(Dictionary(item).get("role", "")), "shooter", "sentinel role comes from ssot")
+			_assert_eq(String(Dictionary(Dictionary(item).get("attack_profile", {})).get("projectile_id", "")), "sentinel_bolt", "sentinel attack profile comes from ssot")
+	_assert_true(found_sentinel, "boss level ssot includes shooter archetype")
 	var boss_wave: Array = boss_level.spawn_wave(5)
 	_assert_eq(boss_wave.size(), 1, "boss ssot spawns one boss")
 	_assert_eq(int(boss_wave[0].get_meta("hp")), 500, "spawned boss hp uses ssot")

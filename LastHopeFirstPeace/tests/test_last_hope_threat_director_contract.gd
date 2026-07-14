@@ -49,6 +49,13 @@ func _run() -> void:
 	if director != null:
 		var wave_two_enemy: Dictionary = director.enemy_archetype_for_wave(2, Array(ssot.get("enemy_archetypes", [])), {}, 0.99)
 		_assert_eq(String(wave_two_enemy.get("id", "")), "runner", "later threat table can pick runner by weight")
+	level.start_level("level_05")
+	await process_frame
+	director = level.get("threat_director")
+	ssot = level.get_runtime_ssot()
+	if director != null:
+		var wave_three_enemy: Dictionary = director.enemy_archetype_for_wave(3, Array(ssot.get("enemy_archetypes", [])), {}, 0.99)
+		_assert_eq(String(wave_three_enemy.get("id", "")), "sentinel", "boss sector threat table can pick shooter by weight")
 
 	level.queue_free()
 	await process_frame

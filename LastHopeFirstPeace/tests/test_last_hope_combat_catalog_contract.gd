@@ -23,7 +23,8 @@ func _run() -> void:
 	catalog.configure({
 		"enemy_archetypes": [
 			{"id": "drone", "role": "chaser", "texture_key": "enemy_drone", "visual_metric_key": "enemy_drone_visual_size", "hp_multiplier": 1.0, "speed_multiplier": 1.0, "score": 10, "first_wave": 1, "behavior_tags": ["chase"]},
-			{"id": "runner", "role": "flanker", "texture_key": "enemy_drone", "visual_metric_key": "enemy_drone_visual_size", "hp_multiplier": 0.75, "speed_multiplier": 1.35, "score": 14, "first_wave": 2, "behavior_tags": ["chase", "fast"]}
+			{"id": "runner", "role": "flanker", "texture_key": "enemy_drone", "visual_metric_key": "enemy_drone_visual_size", "hp_multiplier": 0.75, "speed_multiplier": 1.35, "score": 14, "first_wave": 2, "behavior_tags": ["chase", "fast"]},
+			{"id": "sentinel", "role": "shooter", "texture_key": "enemy_drone", "visual_metric_key": "enemy_drone_visual_size", "hp_multiplier": 1.2, "speed_multiplier": 0.82, "score": 18, "first_wave": 3, "behavior_tags": ["ranged"], "attack_profile": {"projectile_id": "sentinel_bolt", "projectile_speed": 180, "damage": 1, "range": 260, "cooldown_ms": 900, "fire_radius": 320, "preferred_distance": 190, "texture_key": "bullet_projectile", "visual_metric_key": "bullet_projectile_visual_size"}}
 		],
 		"projectile_archetypes": [
 			{"id": "signal_bolt", "texture_key": "bullet_projectile", "visual_metric_key": "bullet_projectile_visual_size", "targeting_mode": "nearest_enemy", "speed_multiplier": 1.0, "damage_multiplier": 1.0, "range_multiplier": 1.0, "cooldown_multiplier": 1.0, "behavior_tags": ["straight"]},
@@ -36,6 +37,11 @@ func _run() -> void:
 	_assert_eq(String(wave_one_enemy.get("id", "")), "drone", "wave one uses first unlocked enemy archetype")
 	_assert_eq(String(wave_two_enemy.get("id", "")), "runner", "wave two can unlock second enemy archetype")
 	_assert_true(Array(wave_two_enemy.get("behavior_tags", [])).has("fast"), "enemy archetype preserves behavior tags")
+	var wave_three_enemy: Dictionary = catalog.enemy_archetype_for_wave(3)
+	_assert_eq(String(wave_three_enemy.get("id", "")), "sentinel", "wave three can unlock shooter archetype")
+	var attack_profile: Dictionary = Dictionary(wave_three_enemy.get("attack_profile", {}))
+	_assert_eq(String(attack_profile.get("projectile_id", "")), "sentinel_bolt", "enemy archetype preserves attack projectile id")
+	_assert_eq(int(attack_profile.get("cooldown_ms", 0)), 900, "enemy archetype preserves attack cooldown")
 	var pierce_projectile: Dictionary = catalog.projectile_archetype("pierce_bolt")
 	_assert_eq(String(pierce_projectile.get("id", "")), "pierce_bolt", "projectile archetype resolves by id")
 	_assert_eq(String(pierce_projectile.get("targeting_mode", "")), "aim_direction", "projectile archetype preserves targeting mode")
