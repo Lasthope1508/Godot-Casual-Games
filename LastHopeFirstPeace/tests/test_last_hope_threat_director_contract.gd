@@ -1,6 +1,8 @@
 extends SceneTree
 
 const LEVEL_PATH := "res://Scenes/Gameplay/LastHopeLevel01.tscn"
+const THREAT_DIRECTOR_SCRIPT := "res://Scripts/LastHopeThreatDirector.gd"
+const WEIGHTED_PICKER_SCRIPT := "res://addons/shinokute_game_core/runtime/weighted_picker.gd"
 
 var _passed := true
 
@@ -56,6 +58,27 @@ func _run() -> void:
 	if director != null:
 		var wave_three_enemy: Dictionary = director.enemy_archetype_for_wave(3, Array(ssot.get("enemy_archetypes", [])), {}, 0.99)
 		_assert_eq(String(wave_three_enemy.get("id", "")), "sentinel", "boss sector threat table can pick shooter by weight")
+		var director_script := load(THREAT_DIRECTOR_SCRIPT) as Script
+		var weighted_picker_script := load(WEIGHTED_PICKER_SCRIPT) as Script
+		_assert_true(director_script != null, "threat director script loads")
+		_assert_true(weighted_picker_script != null, "weighted picker script loads")
+		if director_script != null and weighted_picker_script != null:
+			var capped_director = director_script.new()
+			capped_director.configure({
+				"threat_schedule": [{
+					"wave": 3,
+					"enemy_weights": [{"id": "drone", "weight": 1}, {"id": "sentinel", "weight": 99}],
+					"role_limits": [{"role": "shooter", "max_alive": 1}]
+				}]
+			}, weighted_picker_script)
+			var capped_pick: Dictionary = capped_director.enemy_archetype_for_wave(
+				3,
+				Array(ssot.get("enemy_archetypes", [])),
+				{},
+				0.99,
+				{"roles": {"shooter": 1}, "archetypes": {"sentinel": 1}}
+			)
+			_assert_eq(String(capped_pick.get("id", "")), "drone", "role cap blocks additional shooter spawns")
 
 	level.queue_free()
 	await process_frame

@@ -101,6 +101,19 @@ func _run() -> void:
 	_assert_eq(_to_int(boss_ssot.get("arena_edge_margin")), 72, "boss level arena edge margin from ssot")
 	_assert_eq(int(boss_ssot.get("boss_wave_index")), 5, "boss wave index from ssot wave count")
 	_assert_true(bool(boss_ssot.get("boss_enabled")), "boss level enables boss")
+	var boss_threat_schedule: Array = Array(boss_ssot.get("threat_schedule", []))
+	var found_shooter_limit := false
+	for wave_item in boss_threat_schedule:
+		if not (wave_item is Dictionary):
+			continue
+		var wave_entry := Dictionary(wave_item)
+		if int(wave_entry.get("wave", 0)) != 3:
+			continue
+		for limit_item in Array(wave_entry.get("role_limits", [])):
+			if limit_item is Dictionary and String(Dictionary(limit_item).get("role", "")) == "shooter":
+				found_shooter_limit = true
+				_assert_eq(int(Dictionary(limit_item).get("max_alive", 0)), 2, "boss level shooter cap comes from ssot")
+	_assert_true(found_shooter_limit, "boss level threat schedule declares shooter role cap")
 	var boss_archetypes: Array = Array(boss_ssot.get("enemy_archetypes", []))
 	var found_sentinel := false
 	for item in boss_archetypes:

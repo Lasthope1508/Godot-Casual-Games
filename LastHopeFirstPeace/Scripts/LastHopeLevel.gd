@@ -1094,8 +1094,24 @@ func _enemy_archetype_for_wave(_wave_index: int) -> Dictionary:
 		return {}
 	var fallback: Dictionary = combat_catalog.enemy_archetype_for_wave(_wave_index)
 	if threat_director != null and threat_director.has_method("enemy_archetype_for_wave") and combat_catalog.has_method("enemy_archetypes"):
-		return threat_director.enemy_archetype_for_wave(_wave_index, combat_catalog.enemy_archetypes(), fallback)
+		return threat_director.enemy_archetype_for_wave(_wave_index, combat_catalog.enemy_archetypes(), fallback, -1.0, _active_enemy_counts())
 	return fallback
+
+func _active_enemy_counts() -> Dictionary:
+	var roles := {}
+	var archetypes := {}
+	if enemy_container == null:
+		return {"roles": roles, "archetypes": archetypes}
+	for enemy in enemy_container.get_children():
+		if not (enemy is Node):
+			continue
+		var role := String(enemy.get_meta("role", ""))
+		if not role.is_empty():
+			roles[role] = int(roles.get(role, 0)) + 1
+		var archetype_id := String(enemy.get_meta("enemy_type", ""))
+		if not archetype_id.is_empty():
+			archetypes[archetype_id] = int(archetypes.get(archetype_id, 0)) + 1
+	return {"roles": roles, "archetypes": archetypes}
 
 func _spawn_threat_batch(wave_index: int) -> Array:
 	var spawned: Array = []
